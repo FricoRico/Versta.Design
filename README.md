@@ -116,8 +116,3 @@ sheet composer, paint probes) — the same code that produced
 (2026-10-14, user-owned uploads — remain on the issue thread), and the five
 exploratory wireframes from 2026-10-12 (superseded by concepts + verified
 mockups).
-
-Original attribution:
-
-— Jonas Ferreira (product design). Maintainer of this archive; Maya Lindqvist
-verifies builds against these specs (per-spec §9 checklists).
