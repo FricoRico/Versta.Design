@@ -1,5 +1,64 @@
 # Versta.Design
 
+Versta.Design is an active design repository. The design source is the
+self-contained offline HTML under `mockups/`, edited in place. Edits must follow
+`tokens/` and `specs/design-system-tokens.md` and keep the top-strip state
+switcher.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `specs/` | Issue documents exported as markdown: teardown, journey map, concepts + decision log, design-language inventory, **design-system-tokens** (normative), and the three hi-fi specs (conversation split, home/solo orb-dock, packs + offline) |
+| `mockups/` | The editable design source: self-contained single-file HTML mockups (fonts embedded, fully offline). `archive/` holds historical, superseded revisions |
+| `state-sheets/` | Rendered contact sheets (PNG), all states at native 390×844, produced by the audited composer (DOM overlap check before rasterizing). `archive/` holds historical, superseded sheets |
+| `tokens/` | Machine-readable tokens: `tokens.json` (+ SwiftUI/Compose names), `tokens.css` (custom properties) |
+| `tools/` | Companion scripts: `audit.mjs`, `compose-sheet.mjs`, `probe.cjs` (see Preview & audit) |
+| `verification/` | Headless verification records per mockup package (DOM assertions + pixel probes + font forced-load checks) |
+
+## Preview & audit
+
+Each HTML file is self-contained (subset-embedded fonts, no network). Download
+and open in any browser at 390×844 (or any phone-size window); a switcher in the
+top strip steps through every state. GitHub renders HTML as source — use
+*Download* on the file page. For a fast overview, open the matching PNG in
+`state-sheets/` instead.
+
+Audit with the existing harness:
+
+```
+node tools/audit.mjs <mockup.html> [--shots outdir] [--json] [--lax-grid]
+```
+
+It audits the 390×844 phone frame in every state; failures exit with 1, except
+in `--json` mode. Playwright is resolved from `PW_PATH` or the global install.
+
+Other tools:
+
+- `node tools/compose-sheet.mjs <shotsDir> <outPng> "<title>" "<cap1>|<cap2>|..."` — tiles shots at 390×844 native; captions are in switcher state order.
+- `node tools/probe.cjs <shotsDir>` — paint probes (acid, ink, red-ish) per state shot.
+
+## Workflow
+
+Ideas start in Kaneo Refinery. Approved tickets are moved by hand to
+Workspace → To Do. Neurora Flow then opens an `agent/wrk-*` branch on GitHub
+with a PR against the repository's actual default branch; a separate app
+comments on the review, and a human merges.
+
+## Design language, in one paragraph
+
+Ink on paper, near-monochrome by construction. Exactly one hue exists — **acid
+#E6FF00** — and it is functional, not decorative: it marks anything
+*live/operative* (capture orb, live mic zone, ready-status dots, download
+progress, confirm primaries). Idle actions are ink; failures are mono-gray
+honest copy — there is no error color anywhere. Everything structural sits on a
+**4pt-unit grid** with 20pt margins and a five-shape radius law (circle / pill /
+chip 8 / control 12 / sheet 24) — defined and made binding in
+`specs/design-system-tokens.md` §0, 2026-10-27 (founder order). Token set +
+rationale: `specs/design-system-tokens.md`, `specs/design-language.md`.
+
+## History: NEU-57 design sprint (historical provenance)
+
 Long-term archive mirror of the Neurora design sprint deliverables from **NEU-57 —
 Design sprint on core traveler flows** (Paperclip issue, October 2026).
 
@@ -14,29 +73,13 @@ Current package (2026-10-29): **F2F v5 ground-up redesign** (paired circle mics,
 one-moment content model, seam-history gesture) and **country flags** as the
 language mark across all surfaces (tokens §7).
 
-## Layout
-
-| Path | Contents |
-|---|---|
-| `specs/` | Issue documents exported as markdown: teardown, journey map, concepts + decision log, design-language inventory, **design-system-tokens** (normative), and the three hi-fi specs (conversation split, home/solo orb-dock, packs + offline) |
-| `mockups/` | Verified single-file HTML mockups (fonts embedded, fully offline). `archive/` holds superseded revisions |
-| `state-sheets/` | Rendered contact sheets (PNG), all states at native 390×844, produced by the audited composer (DOM overlap check before rasterizing). `archive/` holds superseded sheets |
-| `tokens/` | Machine-readable tokens: `tokens.json` (+ SwiftUI/Compose names), `tokens.css` (custom properties) |
-| `verification/` | Headless verification records per mockup package (DOM assertions + pixel probes + font forced-load checks) |
-
-## Previewing the mockups
-
-Each HTML file is self-contained (subset-embedded fonts, no network). Download
-and open in any browser at 390×844 (or any phone-size window); a switcher in the
-top strip steps through every state. GitHub renders HTML as source — use
-*Download* on the file page. For a fast overview, open the matching PNG in
-`state-sheets/` instead.
-
-## Provenance & integrity
+### Provenance & integrity
 
 Exports carry YAML front matter (`document_key`, `revision`, `revision_id`).
 Binary artifacts were verified byte-identical to the Paperclip attachments at
-export time (sha256 below).
+export time (sha256 below). The hashes below and MANIFEST.json record the state
+at export time, so later mockup edits will not match them; that is not an
+integrity failure.
 
 | File | Paperclip attachment | sha256 (first 12) |
 |---|---|---|
@@ -73,18 +116,3 @@ sheet composer, paint probes) — the same code that produced
 (2026-10-14, user-owned uploads — remain on the issue thread), and the five
 exploratory wireframes from 2026-10-12 (superseded by concepts + verified
 mockups).
-
-## Design language, in one paragraph
-
-Ink on paper, near-monochrome by construction. Exactly one hue exists — **acid
-#E6FF00** — and it is functional, not decorative: it marks anything
-*live/operative* (capture orb, live mic zone, ready-status dots, download
-progress, confirm primaries). Idle actions are ink; failures are mono-gray
-honest copy — there is no error color anywhere. Everything structural sits on a
-**4pt-unit grid** with 20pt margins and a five-shape radius law (circle / pill /
-chip 8 / control 12 / sheet 24) — defined and made binding in
-`specs/design-system-tokens.md` §0, 2026-10-27 (founder order). Token set +
-rationale: `specs/design-system-tokens.md`, `specs/design-language.md`.
-
-— Jonas Ferreira (product design). Maintainer of this archive; Maya Lindqvist
-verifies builds against these specs (per-spec §9 checklists).
